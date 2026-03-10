@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<!-- saved from url=(0022)http://127.0.0.1:5500/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Finder</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    <link href="./Event Finder_files/css2" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="./Event Finder_files/all.min.css">
+    <link rel="stylesheet" href="./Event Finder_files/style.css">
+</head>
+<body class="dark-mode">
+    <header class="navbar">
+        <div class="container nav-content">
+            <h1 class="logo"><i class="fas fa-calendar-alt"></i> EventFinder</h1>
+            <button id="theme-toggle" class="theme-btn" aria-label="Toggle Dark Mode">
+                <i class="fas fa-sun"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Home Page / List View -->
+        <div id="list-view">
+            <section class="filters-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Search events by name, location...">
+                </div>
+                
+                <div class="select-group">
+                    <div class="select-wrapper">
+                        <select id="category-filter">
+                            <option value="All">All Categories</option>
+                            <option value="Music">Music</option>
+                            <option value="Tech">Tech</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Workshop">Workshop</option>
+                            <option value="Food">Food</option>
+                        </select>
+                        <i class="fas fa-chevron-down select-icon"></i>
+                    </div>
+
+                    <div class="select-wrapper">
+                        <select id="location-filter">
+                            <option value="All">All Locations</option>
+                            <!-- Options injected by JS -->
+                        <option value="Botanical Gardens, Seattle">Botanical Gardens, Seattle</option><option value="Central Park, NY">Central Park, NY</option><option value="Culinary Institute, Portland">Culinary Institute, Portland</option><option value="Downtown, Chicago">Downtown, Chicago</option><option value="Moscone Center, SF">Moscone Center, SF</option><option value="Online">Online</option><option value="Riverfront Park, Austin">Riverfront Park, Austin</option><option value="Tennis Arena, Miami">Tennis Arena, Miami</option><option value="The Hub, Boston">The Hub, Boston</option><option value="Zen Center, Malibu">Zen Center, Malibu</option></select>
+                        <i class="fas fa-chevron-down select-icon"></i>
+                    </div>
+                </div>
+            </section>
+
+            <div class="results-info">
+                <p id="results-count">Showing 10 events</p>
+            </div>
+
+            <section class="events-grid" id="events-grid"><article class="event-card">
+            <div class="card-img-wrapper">
+                <img src="./Event Finder_files/summer_music_fest_1773133996869.png" alt="Summer Music Festival" loading="lazy">
+                <span class="category-badge">Music</span>
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">Summer Music Festival</h3>
+                <div class="card-info">
+                    <span><i class="far fa-calendar"></i> Mon, Jun 15, 2026 at 16:00</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Central Park, NY</span>
+                </div>
+                <p class="card-desc">A massive outdoor music festival featuring top global artists.</p>
+                <button class="btn btn-primary view-details-btn" data-id="1">View Details</button>
+            </div>
+        </article><article class="event-card">
+            <div class="card-img-wrapper">
+                <img src="./Event Finder_files/tech_summit_1773134013909.png" alt="Future Tech Summit" loading="lazy">
+                <span class="category-badge">Tech</span>
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">Future Tech Summit</h3>
+                <div class="card-info">
+                    <span><i class="far fa-calendar"></i> Mon, Jul 20, 2026 at 09:00</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Moscone Center, SF</span>
+                </div>
+                <p class="card-desc">Explore the latest in AI, robotics, and quantum computing.</p>
+                <button class="btn btn-primary view-details-btn" data-id="2">View Details</button>
+            </div>
+        </article><article class="event-card">
+            <div class="card-img-wrapper">
+                <img src="./Event Finder_files/city_marathon_1773134110618.png" alt="City Marathon 2026" loading="lazy">
+                <span class="category-badge">Sports</span>
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">City Marathon 2026</h3>
+                <div class="card-info">
+                    <span><i class="far fa-calendar"></i> Wed, Aug 5, 2026 at 06:00</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Downtown, Chicago</span>
+                </div>
+                <p class="card-desc">Annual city marathon for runners of all levels.</p>
+                <button class="btn btn-primary view-details-btn" data-id="3">View Details</button>
+            </div>
+        </article><article class="event-card">
+            <div class="card-img-wrapper">
+                <img src="./Event Finder_files/web_dev_bootcamp_1773134133254.png" alt="Web Development Bootcamp" loading="lazy">
+                <span class="category-badge">Workshop</span>
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">Web Development Bootcamp</h3>
+                <div class="card-info">
+                    <span><i class="far fa-calendar"></i> Thu, Sep 10, 2026 at 10:00</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Online</span>
+                </div>
+                <p class="card-desc">Intensive 2-day workshop on modern frontend frameworks.</p>
+                <button class="btn btn-primary view-details-btn" data-id="4">View Details</button>
+            </div>
+        </article><article class="event-card">
+            <div class="card-img-wrapper">
+                <img src="./Event Finder_files/street_food_carnival_1773134225131.png" alt="Street Food Carnival" loading="lazy">
+                <span class="category-badge">Food</span>
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">Street Food Carnival</h3>
+                <div class="card-info">
+                    <span><i class="far fa-calendar"></i> Fri, May 22, 2026 at 11:00</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Riverfront Park, Austin</span>
+                </div>
+                <p class="card-desc">Taste delicacies from over 100 local food vendors.</p>
+                <button class="btn btn-primary view-details-btn" data-id="5">View Details</button>
+            </div>
+        </article><article class="event-card">
+            <div class="card-img-wrapper">
+                <img src="./Event Finder_files/jazz_garden_1773134244879.png" alt="Jazz in the Garden" loading="lazy">
+                <span class="category-badge">Music</span>
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">Jazz in the Garden</h3>
+                <div class="card-info">
+                    <span><i class="far fa-calendar"></i> Tue, Jun 2, 2026 at 18:30</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Botanical Gardens, Seattle</span>
+                </div>
+                <p class="card-desc">An evening of smooth jazz in a serene garden setting.</p>
+                <button class="btn btn-primary view-details-btn" data-id="6">View Details</button>
+            </div>
+        </article><article class="event-card">
+            <div class="card-img-wrapper">
+                <img src="./Event Finder_files/startup_pitch_1773134383723.png" alt="Startup Pitch Night" loading="lazy">
+                <span class="category-badge">Tech</span>
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">Startup Pitch Night</h3>
+                <div class="card-info">
+                    <span><i class="far fa-calendar"></i> Wed, Oct 14, 2026 at 17:00</span>
+                    <span><i class="fas fa-map-marker-alt"></i> The Hub, Boston</span>
+                </div>
+                <p class="card-desc">Watch 10 innovative startups pitch to top investors.</p>
+                <button class="btn btn-primary view-details-btn" data-id="7">View Details</button>
+            </div>
+        </article><article class="event-card">
+            <div class="card-img-wrapper">
+                <img src="./Event Finder_files/photo-1544367567-0f2fcb009e0b" alt="Yoga &amp; Mindfulness Retreat" loading="lazy">
+                <span class="category-badge">Workshop</span>
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">Yoga &amp; Mindfulness Retreat</h3>
+                <div class="card-info">
+                    <span><i class="far fa-calendar"></i> Thu, Nov 5, 2026 at 08:00</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Zen Center, Malibu</span>
+                </div>
+                <p class="card-desc">Disconnect and recharge with a full day of guided yoga.</p>
+                <button class="btn btn-primary view-details-btn" data-id="8">View Details</button>
+            </div>
+        </article><article class="event-card">
+            <div class="card-img-wrapper">
+                <img src="./Event Finder_files/photo-1595435934249-5df7ed86e1c0" alt="Pro Tennis Open" loading="lazy">
+                <span class="category-badge">Sports</span>
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">Pro Tennis Open</h3>
+                <div class="card-info">
+                    <span><i class="far fa-calendar"></i> Fri, Sep 25, 2026 at 10:00</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Tennis Arena, Miami</span>
+                </div>
+                <p class="card-desc">Watch top-ranked tennis players compete for the championship.</p>
+                <button class="btn btn-primary view-details-btn" data-id="9">View Details</button>
+            </div>
+        </article><article class="event-card">
+            <div class="card-img-wrapper">
+                <img src="./Event Finder_files/photo-1551024601-bec78aea704b" alt="Vegan Dessert Masterclass" loading="lazy">
+                <span class="category-badge">Food</span>
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">Vegan Dessert Masterclass</h3>
+                <div class="card-info">
+                    <span><i class="far fa-calendar"></i> Tue, Aug 18, 2026 at 14:00</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Culinary Institute, Portland</span>
+                </div>
+                <p class="card-desc">Learn to bake delicious plant-based pastries and cakes.</p>
+                <button class="btn btn-primary view-details-btn" data-id="10">View Details</button>
+            </div>
+        </article></section>
+            
+            <div id="no-results" class="hidden no-results">
+                <i class="fas fa-search-minus"></i>
+                <h2>No events found</h2>
+                <p>Try adjusting your search or filters to find what you're looking for.</p>
+                <button id="clear-filters" class="btn btn-primary">Clear Filters</button>
+            </div>
+        </div>
+
+        <!-- Event Details View (Hidden by default) -->
+        <div id="details-view" class="hidden">
+            <button id="back-btn" class="btn btn-secondary back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Events
+            </button>
+            
+            <div id="event-details-content" class="details-content">
+                <!-- Detailed content injected by JS -->
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <p>© 2026 EventFinder. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Load data first, then logic -->
+    <script src="./Event Finder_files/events.js.download"></script>
+    <script src="./Event Finder_files/script.js.download"></script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+
+</body></html>
