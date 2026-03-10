@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Finder</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-content">
+            <h1 class="logo"><i class="fas fa-calendar-alt"></i> EventFinder</h1>
+            <button id="theme-toggle" class="theme-btn" aria-label="Toggle Dark Mode">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Home Page / List View -->
+        <div id="list-view">
+            <section class="filters-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Search events by name, location...">
+                </div>
+                
+                <div class="select-group">
+                    <div class="select-wrapper">
+                        <select id="category-filter">
+                            <option value="All">All Categories</option>
+                            <option value="Music">Music</option>
+                            <option value="Tech">Tech</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Workshop">Workshop</option>
+                            <option value="Food">Food</option>
+                        </select>
+                        <i class="fas fa-chevron-down select-icon"></i>
+                    </div>
+
+                    <div class="select-wrapper">
+                        <select id="location-filter">
+                            <option value="All">All Locations</option>
+                            <!-- Options injected by JS -->
+                        </select>
+                        <i class="fas fa-chevron-down select-icon"></i>
+                    </div>
+                </div>
+            </section>
+
+            <div class="results-info">
+                <p id="results-count">Showing all events</p>
+            </div>
+
+            <section class="events-grid" id="events-grid">
+                <!-- Event cards will be dynamically injected here by JS -->
+            </section>
+            
+            <div id="no-results" class="hidden no-results">
+                <i class="fas fa-search-minus"></i>
+                <h2>No events found</h2>
+                <p>Try adjusting your search or filters to find what you're looking for.</p>
+                <button id="clear-filters" class="btn btn-primary">Clear Filters</button>
+            </div>
+        </div>
+
+        <!-- Event Details View (Hidden by default) -->
+        <div id="details-view" class="hidden">
+            <button id="back-btn" class="btn btn-secondary back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Events
+            </button>
+            
+            <div id="event-details-content" class="details-content">
+                <!-- Detailed content injected by JS -->
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2026 EventFinder. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Load data first, then logic -->
+    <script src="events.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
